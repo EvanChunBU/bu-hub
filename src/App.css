@@ -1,0 +1,234 @@
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  text-align: center;
+}
+
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.shortcut {
+  background-color: transparent;
+  color: white;
+  padding: 18px 24px;
+  border: 1px solid #444444;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.2s;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+
+  min-height: 65px;
+}
+
+.shortcut:hover {
+  background-color: #cc0000;
+  color: white;
+  transform: translateY(-3px);
+}
+
+
+
+.shortcut-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.dashboard-header h1 {
+  margin-bottom: 8px;
+}
+
+.dashboard-header p {
+  color: #888888;
+}
+
+.control-button {
+  background: transparent;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font: inherit;
+  transition: 0.2s;
+}
+
+.control-button:hover {
+  background: #222222;
+  border-color: #777777;
+}
+
+.customize-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.shortcut-wrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.shortcut-wrapper .shortcut {
+  width: 100%;
+  height: 100%;
+}
+
+.shortcut-wrapper:has(.shortcut-actions) .shortcut {
+  padding-right: 95px;
+}
+
+.shortcut-wrapper .shortcut span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut-actions {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.action-button {
+  background: #222222;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.action-button:hover {
+  background: #444444;
+}
+
+.delete-button:hover {
+  background: #cc0000;
+}
+
+.add-shortcut {
+  min-height: 65px;
+  background: transparent;
+  color: #888888;
+  border: 1px dashed #555555;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+.add-shortcut:hover {
+  color: white;
+  border-color: white;
+  background: #191919;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.shortcut-modal {
+  background: #161616;
+  border: 1px solid #444444;
+  border-radius: 14px;
+  padding: 28px;
+  width: 400px;
+  max-width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shortcut-modal h2 {
+  margin: 0 0 12px;
+}
+
+.shortcut-modal label {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.shortcut-modal input {
+  background: #111111;
+  color: white;
+  border: 1px solid #444444;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 15px;
+  outline: none;
+  width: 100%;
+}
+
+.shortcut-modal input:focus {
+  border-color: #cc0000;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.save-button {
+  background: #cc0000;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.save-button:hover {
+  background: #aa0000;
+}
+
+@media (max-width: 600px) {
+  .shortcut-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    flex-wrap: wrap;
+  }
+}
